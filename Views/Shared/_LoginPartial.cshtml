@@ -1,0 +1,14 @@
+﻿@if (Context.User.Identity.Name == null){
+	<ul class="nav navbar-nav navbar-right">
+		<li> <a class="nav-link text-dark" asp-controller="Account" asp-action="Registration">Registration</a></li>
+		<li> <a class="nav-link text-dark" asp-controller="Account" asp-action="login">Login</a></li>
+	</ul>
+}
+else{
+	<form asp-controller="Account" asp-action="LogOut" method="post" id="logoutForm" class="nav navbar-nav navbar-right">
+		<ul class="nav navbar-nav navbar-right">
+			<li> @Context.User.Identity.Name</li>
+			<li> <button class="btn btn-link navbar-btn navbar-link" type="submit" >Logout</button></li>
+		</ul>
+	</form>
+}
